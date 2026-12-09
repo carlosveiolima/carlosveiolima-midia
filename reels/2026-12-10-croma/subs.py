@@ -11,12 +11,13 @@ def card(a,b,t1,t2='',st='Hook',fs1=62,fs2=48):
     ev.append(f"Dialogue: 3,{fmt(a)},{fmt(b)},{st},,0,0,0,,{{\\an8\\move(640,{LY},540,{LY},0,220)\\fs{fs1}\\fad(120,140){pop}}}{t1}")
     if t2: ev.append(f"Dialogue: 3,{fmt(a+0.22)},{fmt(b)},QG,,0,0,0,,{{\\an8\\move(440,{LY+h1+10},540,{LY+h1+10},0,220)\\fs{fs2}\\fad(120,140)}}{t2}")
     blocks.append((a-0.05,b+0.05))
-card(0,3.3,'UMA BASE SÓ,\\NVÁRIAS STOUTS','O JEITO CROMA',fs1=64,fs2=50)
+card(0,3.3,'UMA BASE BOA RENDE\\NVÁRIAS STOUTS','E A CROMA FAZ ISSO BEM',fs1=60,fs2=50)
 for i,d,t1,t2,st in [(26,4.0,'REPLICA · BLENDA','ADJUNTOS · BARRIL','Hook'),(46,2.8,'STOUTS DE 12%','A MESMA BASE','Hook'),
   (72,3.0,'WOODWORKS 33','BARREL AGED · AVELÃ','Good'),(97,min(2.6,AT[102]-AT[97]-0.25),'PERFIL BOURBON\\NCOUNTY','','Hook'),
   (102,3.2,'THREE LITTLE BIRDS\\NCHOCOLATE FUDGE','COCO · CHOCOLATE · NIBS','Good'),(125,2.4,'ENVELHECIDA ×\\NNÃO ENVELHECIDA','','Bad')]:
     a=AT[i]; card(a,a+d,t1,t2,st)
-q0=VO-0.6; card(q0,TOT,'VOCÊ PAGA PELA\\NCERVEJA OU PELO\\NADJUNTO?','COMENTA STOUT',st='Q',fs1=56,fs2=50)
+card(3.45,min(AT[26]-0.15,3.45+3.2),'É COMUM NO MERCADO','MUITA CERVEJARIA FAZ ASSIM','Good')
+q0=VO-0.6; card(q0,TOT,'QUAL ADJUNTO VOCÊ\\NQUER NA PRÓXIMA?','COMENTA STOUT',st='Q',fs1=56,fs2=50)
 KEYS={'stout','croma.','12%','woodworks,','avelã,','bourbon','county.','fudge,','coco,','envelhecida','envelhecida.','adjuntos','adjuntos.'}
 GOLD='&H70BAE2&'
 ch=layout.caption_chunks([(w[0],w[1]) for w in words])
