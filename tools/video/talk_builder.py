@@ -79,7 +79,7 @@ run(['-f', 'concat', '-safe', '0', '-i', f'{O}/list.txt', '-c:v', 'copy', '-c:a'
 TOT = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'{O}/base.mp4']))
 json.dump(words_out, open(f'{O}/words_out.json', 'w'), ensure_ascii=False)
 L = layout.analyze(f'{O}/base.mp4'); print('layout', L)
-top_ok = L['face_top'] is None or L['face_top'] - 160 >= 250
+top_ok = C.get('force_top') or L['face_top'] is None or L['face_top'] - 160 >= 250
 fmt = lambda x: f"0:{int(x//60):02d}:{x%60:05.2f}"
 # zonas: (y1, y2 de cada caixa) baixa = logo abaixo do queixo (QC usa 1.24h; layout chin usa 1.35h)
 low_y = int(min(max(L['chin'] or 1300, 1290), 1330)) if not top_ok else None
@@ -99,6 +99,7 @@ def card(a, b, t1, t2, style1='Hook', style2='QG', fs1=66, fs2=52, sfx=True):
 h1, h2 = C['hook']
 ev.append(f"Dialogue: 3,{fmt(0)},{fmt(C['hook_end'])},Lb,,0,0,0,,{{\\an8\\pos(540,165)\\fad(0,120)}}{C.get('tag')}") if C.get('tag') else None
 card(0, C['hook_end'], h1, h2, fs1=C.get('hook_fs', 62), fs2=50, sfx=False)
+if top_ok and C.get('force_top'): blocks.append((0, C['hook_end'] + 0.05))
 for cd in C['cards']:
     anc, dur, t1, t2 = cd[:4]; st = cd[4] if len(cd) > 4 else 'Hook'
     a = AT[anc]; card(a, a + dur, t1, t2, style1=st, fs1=C.get('card_fs', 62), fs2=48)
@@ -129,13 +130,14 @@ for ci, c in enumerate(ch):
                 sc = 130 if x[0].strip('.,?!').lower() in KEYS else 116
                 parts_.append(f"{{\\c{GOLD}\\t(0,90,\\fscx{sc+8}\\fscy{sc+8})\\t(90,170,\\fscx{sc}\\fscy{sc})}}{tx}{{\\c&HFFFFFF&\\fscx100\\fscy100}}")
             else: parts_.append(tx)
-        ev.append(f"Dialogue: 1,{fmt(s)},{fmt(e)},Cap,,0,0,0,,{{\\an5\\pos(540,{L['cap_y']})}}{' '.join(parts_)}")
+        ev.append(f"Dialogue: 1,{fmt(s)},{fmt(e)},Cap,,0,0,0,,{{\\an5\\pos(540,{C.get('cap_y', L['cap_y'])})}}{' '.join(parts_)}")
 HEAD = open(f'{HERE}/head.ass').read()
 BAD = 'Style: Bad,Inter ExtraBold,94,&H00FFFFFF,&H00FFFFFF,&H002A2AB8,&H002A2AB8,0,0,0,0,100,100,0,0,3,24,0,8,70,70,170,1'
 GOOD = 'Style: Good,Inter ExtraBold,94,&H00FFFFFF,&H00FFFFFF,&H00347A1E,&H00347A1E,0,0,0,0,100,100,0,0,3,24,0,8,70,70,170,1'
 HEAD = HEAD.replace('\n[Events]', BAD + '\n' + GOOD + '\n\n[Events]', 1) if '\n\n[Events]' not in HEAD else HEAD.replace('\n\n[Events]', '\n' + BAD + '\n' + GOOD + '\n\n[Events]', 1)
 open(f'{O}/raw.ass', 'w').write(HEAD + '\n'.join(ev) + '\n')
-subprocess.run([sys.executable, f'{HERE}/follow_face.py', f'{O}/base.mp4', f'{O}/raw.ass', f'{O}/legendas.ass'], check=True)
+if C.get('no_follow'): open(f'{O}/legendas.ass', 'w').write(open(f'{O}/raw.ass').read())
+else: subprocess.run([sys.executable, f'{HERE}/follow_face.py', f'{O}/base.mp4', f'{O}/raw.ass', f'{O}/legendas.ass'], check=True)
 wh = f'{O}/whoosh.wav'
 run(['-f', 'lavfi', '-i', 'anoisesrc=d=0.42:c=pink:a=0.5', '-af', 'highpass=f=700,lowpass=f=6000,afade=t=in:d=0.18,afade=t=out:st=0.2:d=0.22,volume=0.22,aresample=48000', '-ac', '2', wh])
 inputs = ['-i', f'{O}/base.mp4']; fc = []
@@ -149,7 +151,22 @@ nb = len(BL)
 for j, a in enumerate(SFX):
     inputs += ['-i', wh]
     fc.append(f"[{nb+1+j}:a]adelay={int(max(0,a-0.12)*1000)}|{int(max(0,a-0.12)*1000)}[w{j}]"); mix.append(f'[w{j}]')
-fc.append(f"[0:v]ass={O}/legendas.ass[v]")
+# b-roll: [[anchor "X:i" ou segundos, dur, arquivo, inicio_no_arquivo, "v"|"p"]] — cobre o quadro, áudio da fala continua
+vin = '[0:v]'
+for j, br in enumerate(C.get('broll', [])):
+    anc, dur, fsrc, ss, kind = br[:5]; off = br[5] if len(br) > 5 else 0
+    a = (AT[anc] if isinstance(anc, str) else anc) + off
+    bf = f'{O}/br{j}.mp4'
+    if kind == 'p':
+        pan = f"scale=-2:1920,crop=1080:1920:x='(iw-1080)*t/{dur}':y=0" if len(br) < 7 or br[6] == 'pan' else f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,scale=2160:3840,zoompan=z='1+0.05*on/({dur}*30)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
+        run(['-loop', '1', '-t', f'{dur}', '-i', fsrc, '-vf', f"{pan},fps=30,format=yuv420p,fade=t=in:d=0.12", '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', bf])
+    else:
+        run(['-ss', f'{ss}', '-t', f'{dur}', '-i', fsrc, '-an', '-vf', f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,{VF.replace('scale=1080:1920,','')},format=yuv420p,fade=t=in:d=0.12", '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', bf])
+    inputs += ['-i', bf]; idx = len(inputs) // 2 - 1 if False else None
+    BRIDX = sum(1 for x in inputs if x == '-i') - 1
+    fc.append(f"[{BRIDX}:v]setpts=PTS-STARTPTS+{a:.3f}/TB[bk{j}]")
+    fc.append(f"{vin}[bk{j}]overlay=0:0:eof_action=pass:enable='between(t,{a:.3f},{a+dur:.3f})'[vb{j}]"); vin = f'[vb{j}]'
+fc.append(f"{vin}ass={O}/legendas.ass[v]")
 fc.append(f"{''.join(mix)}amix=inputs={len(mix)}:duration=first:normalize=0,loudnorm=I=-14:TP=-2:LRA=9,alimiter=limit=0.84:level=false[a]")
 run(inputs + ['-filter_complex', ';'.join(fc), '-map', '[v]', '-map', '[a]',
      '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '6M', '-bufsize', '12M', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
