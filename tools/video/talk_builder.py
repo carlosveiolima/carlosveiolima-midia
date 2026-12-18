@@ -56,6 +56,9 @@ for sg in C['segs']:
     segs.append((k, i0, i1, max(0, s), e))
 curve, gam = C.get('curve', '0/0 0.2/0.27 0.5/0.6 0.85/0.9 1/1'), C.get('gamma', 1.0)
 VF = f"scale=1080:1920,hqdn3d=2:1.5:4:3,curves=all='{curve}',eq=gamma={gam}:contrast=1.05:saturation=1.06,colorbalance=rs=0.0:bs=0.0,unsharp=5:5:0.6"
+if C.get('shrink'):   # rosto muito perto: reduz o quadro e abre faixa embaixo (fundo desfocado) p/ legendas e cards
+    _k = C['shrink']; _w = int(1080 * _k) // 2 * 2; _h = int(1920 * _k) // 2 * 2
+    VF += f",split[sa][sb];[sa]boxblur=28:2,eq=brightness=-0.12[sbg];[sb]scale={_w}:{_h}[sfg];[sbg][sfg]overlay=(W-w)/2:0"
 parts, words_out, t, AT, BL = [], [], 0.0, {}, []
 for n, (k, i0, i1, s, e) in enumerate(segs):
     d = e - s; z = 1.14 if n in C.get('punch', []) else (1.0 if n % 2 == 0 else 1.07)
@@ -82,7 +85,7 @@ L = layout.analyze(f'{O}/base.mp4'); print('layout', L)
 top_ok = C.get('force_top') or L['face_top'] is None or L['face_top'] - 160 >= 250
 fmt = lambda x: f"0:{int(x//60):02d}:{x%60:05.2f}"
 # zonas: (y1, y2 de cada caixa) baixa = logo abaixo do queixo (QC usa 1.24h; layout chin usa 1.35h)
-low_y = int(min(max(L['chin'] or 1300, 1290), 1330)) if not top_ok else None
+low_y = (C.get('low_y') or int(min(max(L['chin'] or 1300, 1290), 1330))) if not top_ok else None
 ev, blocks = [], []   # blocks: intervalos em que a legenda some
 SFX = []   # instantes de whoosh
 def card(a, b, t1, t2, style1='Hook', style2='QG', fs1=66, fs2=52, sfx=True):
@@ -104,7 +107,9 @@ for cd in C['cards']:
     anc, dur, t1, t2 = cd[:4]; st = cd[4] if len(cd) > 4 else 'Hook'
     a = AT[anc]; card(a, a + dur, t1, t2, style1=st, fs1=C.get('card_fs', 62), fs2=48)
 q_start = TOT - C.get('tail', 2.8) - C.get('q_lead', 1.2)
-card(q_start, TOT, C['q'][0], C['q'][1], style1='Q', fs1=62, fs2=50)
+if C.get('q_top') and not top_ok:   # pergunta final acima da cabeça (rosto desce no fim)
+    _t = top_ok; top_ok = True; card(q_start, TOT, C['q'][0], C['q'][1], style1='Q', fs1=58, fs2=48); top_ok = _t
+else: card(q_start, TOT, C['q'][0], C['q'][1], style1='Q', fs1=62, fs2=50)
 blocks.append((q_start - 0.05, TOT))
 blocked = lambda a, b: any(a < y and b > x for x, y in blocks)
 KEYS = set(C.get('keys', [])); GOLD = '&H70BAE2&'
