@@ -73,7 +73,7 @@ def caption_chunks(words, min_vis=0.7, max_words=4, max_chars=24, gap_break=0.9)
     for c in chunks:
         if out:
             p = out[-1]; vis = c[0][1] - p[0][1]
-            if vis < min_vis and len(p) + len(c) <= max_words + 1 and len(' '.join(x[0] for x in p + c)) <= max_chars + 6 \
+            if vis < min_vis and len(p) + len(c) <= max_words + 1 and len(' '.join(x[0] for x in p + c)) <= max_chars + 2 \
                and p[-1][0][-1] not in '.?!':
                 out[-1] = p + c; continue
         out.append(c)
