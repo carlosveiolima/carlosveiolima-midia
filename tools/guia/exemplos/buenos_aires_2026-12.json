@@ -1,0 +1,214 @@
+{
+ "saida": "guia_buenos_aires",
+ "cidade": "Buenos Aires",
+ "mapa": "mapas/buenos_aires.json",
+ "janela_mapa": [
+  -34.558,
+  -34.676,
+  -58.478,
+  -58.35
+ ],
+ "rotulos": [
+  [
+   "Colegiales",
+   -34.571,
+   -58.452
+  ],
+  [
+   "Chacarita",
+   -34.6065,
+   -58.456
+  ],
+  [
+   "Palermo",
+   -34.584,
+   -58.414
+  ],
+  [
+   "Recoleta",
+   -34.58,
+   -58.395
+  ],
+  [
+   "Retiro",
+   -34.5915,
+   -58.37
+  ],
+  [
+   "San Telmo",
+   -34.6255,
+   -58.384
+  ],
+  [
+   "Avellaneda",
+   -34.6655,
+   -58.392
+  ]
+ ],
+ "agua": [
+  [
+   "Río de la Plata",
+   -34.566,
+   -58.368
+  ]
+ ],
+ "capa": {
+  "olho": "Guia · Buenos Aires",
+  "headline": "10 bares em Buenos Aires. A *Strange* ficou com os 2 primeiros.",
+  "apoio": "Ranqueados pela média que eu dei no Untappd. 70 cervejas em 7 dias, dezembro de 2026."
+ },
+ "mapa_titulo": "Os 3 primeiros ficam a menos de *3 km* um do outro.",
+ "bares": [
+  {
+   "pos": 1,
+   "nome": "Strange Brewing",
+   "bairro": "Colegiales",
+   "n": 7,
+   "media": "3,90",
+   "melhor": "Detente, Instante! (Strange Brewing) 4,2",
+   "lat": -34.5796,
+   "lng": -58.4512
+  },
+  {
+   "pos": 2,
+   "nome": "Strange Brewing 2",
+   "bairro": "Chacarita",
+   "n": 3,
+   "media": "3,90",
+   "melhor": "Nadie Nunca Nada (Strange Brewing) 4,0",
+   "lat": -34.5962,
+   "lng": -58.4557
+  },
+  {
+   "pos": 3,
+   "nome": "Desarmadero Session",
+   "bairro": "Palermo",
+   "n": 14,
+   "media": "3,76",
+   "melhor": "\"Simcoe\" Single Hop NEIPA (Jabalina Brewing Company) 4,2",
+   "lat": -34.5943,
+   "lng": -58.4244
+  },
+  {
+   "pos": 4,
+   "nome": "Pier 54",
+   "bairro": "Avellaneda",
+   "n": 7,
+   "media": "3,71",
+   "melhor": "Dextrosa NEIPA (Soldier Hops) 4,0",
+   "lat": -34.664,
+   "lng": -58.3693
+  },
+  {
+   "pos": 5,
+   "nome": "Santos Manjares",
+   "bairro": "Retiro",
+   "n": 2,
+   "media": "3,70",
+   "melhor": "Quilmes IPA (Quilmes) 3,7",
+   "lat": -34.5979,
+   "lng": -58.3804
+  },
+  {
+   "pos": 6,
+   "nome": "Bodega de Experiencias",
+   "bairro": "Palermo",
+   "n": 2,
+   "media": "3,60",
+   "melhor": "Neipa (Tufró Family Brewing) 3,6",
+   "lat": -34.5896,
+   "lng": -58.4309
+  },
+  {
+   "pos": 7,
+   "nome": "Santo Remedio",
+   "bairro": "San Telmo",
+   "n": 3,
+   "media": "3,53",
+   "melhor": "Santa Mónica (Güira Brewing Co.) 3,6",
+   "lat": -34.6162,
+   "lng": -58.3761
+  },
+  {
+   "pos": 8,
+   "nome": "Buller Pub & Brewery",
+   "bairro": "Recoleta",
+   "n": 6,
+   "media": "3,47",
+   "melhor": "New England IPA (Buller Brewing Company) 3,5",
+   "lat": -34.5888,
+   "lng": -58.3926
+  },
+  {
+   "pos": 9,
+   "nome": "Baum",
+   "bairro": "San Telmo",
+   "n": 7,
+   "media": "3,40",
+   "melhor": "Oktoberfest (Baum Cerveza) 3,5",
+   "lat": -34.6186,
+   "lng": -58.3717
+  },
+  {
+   "pos": 10,
+   "nome": "Rabieta",
+   "bairro": "Palermo",
+   "n": 7,
+   "media": "3,29",
+   "melhor": "American IPA Latitudes Especiadas (Rabieta) 3,6",
+   "lat": -34.57,
+   "lng": -58.4245
+  }
+ ],
+ "blocos": [
+  [
+   1,
+   4
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   8,
+   10
+  ]
+ ],
+ "virada": {
+  "titulo": "A 2ª melhor cerveja da viagem estava num bar *sem* cervejaria.",
+  "nota": "4,2",
+  "cerveja": "\"Simcoe\" Single Hop NEIPA",
+  "cervejaria": "Jabalina · Argentina",
+  "bar": "Desarmadero Session",
+  "texto": "O Desarmadero serviu 14 cervejas de 11 cervejarias, mais que qualquer outro bar, e fechou com 3,76. Dali saíram 3 das 10 melhores da viagem, uma delas da Strange.",
+  "fecho": "Bar de torneira não fabrica. Escolhe."
+ },
+ "numeros_titulo": "Quase metade do que eu bebi foi *IPA.*",
+ "numeros": [
+  [
+   "70",
+   "cervejas em 7 dias"
+  ],
+  [
+   "28",
+   "cervejarias"
+  ],
+  [
+   "33",
+   "IPAs"
+  ],
+  [
+   "18",
+   "lugares, Bombonera incluída"
+  ]
+ ],
+ "leitura": {
+  "titulo": "Em Buenos Aires, a cervejaria certa ganha. Logo atrás, o bar que *escolhe* bem.",
+  "texto": "Nenhum bar passou de 3,9 de média. A Strange levou os 2 primeiros, nas 2 casas. Depois vêm 2 bares de torneira: o Desarmadero, com 11 cervejarias, e o Pier 54, com 4.",
+  "pergunta": "Em viagem, você vai na cervejaria ou no bar de torneiras?",
+  "cta": "Comenta BAIRES que te mando os bares no direct."
+ },
+ "leitura_tiktok": {
+  "cta": "Os bares de Buenos Aires estão no Substack, link na bio."
+ }
+}
